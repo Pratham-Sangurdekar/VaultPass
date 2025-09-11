@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import { useToast } from "@/hooks/use-toast";
+import QuizModal from "./QuizModal";
 import { 
   Trophy, 
   Target, 
@@ -15,7 +17,8 @@ import {
   Eye, 
   Key,
   AlertTriangle,
-  CheckCircle
+  CheckCircle,
+  Play
 } from "lucide-react";
 
 interface LearningModule {
@@ -30,10 +33,24 @@ interface LearningModule {
   locked: boolean;
 }
 
+interface Achievement {
+  id: number;
+  name: string;
+  description: string;
+  earned: boolean;
+  icon: any;
+}
+
 const SecurityGameHub = () => {
-  const [activeModule, setActiveModule] = useState<string | null>(null);
+  const [activeQuiz, setActiveQuiz] = useState<string | null>(null);
+  const [userStats, setUserStats] = useState({
+    totalPoints: 475,
+    streak: 7,
+    completedModules: 2
+  });
+  const { toast } = useToast();
   
-  const modules: LearningModule[] = [
+  const [modules, setModules] = useState<LearningModule[]>([
     {
       id: 'password-basics',
       title: 'Password Fundamentals',
@@ -89,18 +106,60 @@ const SecurityGameHub = () => {
       completed: false,
       locked: true
     }
-  ];
+  ]);
 
-  const achievements = [
+  const [achievements, setAchievements] = useState<Achievement[]>([
     { id: 1, name: "First Steps", description: "Complete your first module", earned: true, icon: Star },
     { id: 2, name: "Password Pro", description: "Score 100% on password quiz", earned: true, icon: Key },
     { id: 3, name: "Shield Bearer", description: "Enable 2FA on 5 accounts", earned: false, icon: Shield },
     { id: 4, name: "Eagle Eye", description: "Identify 10 phishing attempts", earned: false, icon: Eye },
     { id: 5, name: "Security Scholar", description: "Complete 3 modules", earned: false, icon: Trophy }
-  ];
+  ]);
 
-  const totalPoints = modules.reduce((sum, module) => sum + module.points, 0);
-  const completedModules = modules.filter(m => m.completed).length;
+  const handleQuizComplete = (moduleId: string, score: number, points: number) => {
+    setModules(prev => prev.map(module => {
+      if (module.id === moduleId) {
+        const newProgress = Math.max(module.progress, score);
+        const completed = score >= 80;
+        return {
+          ...module,
+          progress: newProgress,
+          points: completed ? Math.max(module.points, points) : module.points,
+          completed: completed || module.completed
+        };
+      }
+      return module;
+    }));
+
+    setUserStats(prev => ({
+      ...prev,
+      totalPoints: prev.totalPoints + points,
+      completedModules: score >= 80 ? prev.completedModules + (modules.find(m => m.id === moduleId)?.completed ? 0 : 1) : prev.completedModules
+    }));
+
+    // Check for new achievements
+    if (score >= 80) {
+      toast({
+        title: "Module Completed!",
+        description: `You earned ${points} points with a ${score}% score!`,
+      });
+      
+      // Unlock next module if applicable
+      const moduleIndex = modules.findIndex(m => m.id === moduleId);
+      if (moduleIndex < modules.length - 1) {
+        setModules(prev => prev.map((module, index) => 
+          index === moduleIndex + 1 ? { ...module, locked: false } : module
+        ));
+      }
+    }
+  };
+
+  const handleStartChallenge = () => {
+    toast({
+      title: "Daily Challenge Started!",
+      description: "Complete the phishing email quiz to earn bonus points!",
+    });
+  };
 
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {
@@ -112,48 +171,49 @@ const SecurityGameHub = () => {
   };
 
   return (
-    <section className="py-16 bg-secondary/30">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl lg:text-4xl font-bold mb-4">
-            Security Learning Hub
-          </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Level up your security knowledge through interactive challenges and earn rewards
-          </p>
-        </div>
+    <>
+      <section className="py-16 bg-gradient-to-br from-background via-primary/5 to-background">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h1 className="text-4xl lg:text-5xl font-bold mb-4">
+              Security Learning Hub
+            </h1>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Level up your security knowledge through interactive challenges and earn rewards
+            </p>
+          </div>
 
-        {/* Stats Dashboard */}
-        <div className="grid md:grid-cols-4 gap-6 mb-12">
-          <Card className="text-center">
-            <CardContent className="p-6">
-              <Trophy className="h-8 w-8 text-primary mx-auto mb-2" />
-              <p className="text-2xl font-bold text-primary">{totalPoints}</p>
-              <p className="text-sm text-muted-foreground">Total Points</p>
-            </CardContent>
-          </Card>
-          <Card className="text-center">
-            <CardContent className="p-6">
-              <Target className="h-8 w-8 text-success mx-auto mb-2" />
-              <p className="text-2xl font-bold text-success">{completedModules}/5</p>
-              <p className="text-sm text-muted-foreground">Modules Complete</p>
-            </CardContent>
-          </Card>
-          <Card className="text-center">
-            <CardContent className="p-6">
-              <Award className="h-8 w-8 text-warning mx-auto mb-2" />
-              <p className="text-2xl font-bold text-warning">{achievements.filter(a => a.earned).length}/5</p>
-              <p className="text-sm text-muted-foreground">Achievements</p>
-            </CardContent>
-          </Card>
-          <Card className="text-center">
-            <CardContent className="p-6">
-              <Zap className="h-8 w-8 text-primary mx-auto mb-2" />
-              <p className="text-2xl font-bold text-primary">7</p>
-              <p className="text-sm text-muted-foreground">Day Streak</p>
-            </CardContent>
-          </Card>
-        </div>
+          {/* Stats Dashboard */}
+          <div className="grid md:grid-cols-4 gap-6 mb-12">
+            <Card className="text-center hover:shadow-lg transition-shadow">
+              <CardContent className="p-6">
+                <Trophy className="h-8 w-8 text-primary mx-auto mb-2" />
+                <p className="text-2xl font-bold text-primary">{userStats.totalPoints}</p>
+                <p className="text-sm text-muted-foreground">Total Points</p>
+              </CardContent>
+            </Card>
+            <Card className="text-center hover:shadow-lg transition-shadow">
+              <CardContent className="p-6">
+                <Target className="h-8 w-8 text-success mx-auto mb-2" />
+                <p className="text-2xl font-bold text-success">{userStats.completedModules}/5</p>
+                <p className="text-sm text-muted-foreground">Modules Complete</p>
+              </CardContent>
+            </Card>
+            <Card className="text-center hover:shadow-lg transition-shadow">
+              <CardContent className="p-6">
+                <Award className="h-8 w-8 text-warning mx-auto mb-2" />
+                <p className="text-2xl font-bold text-warning">{achievements.filter(a => a.earned).length}/5</p>
+                <p className="text-sm text-muted-foreground">Achievements</p>
+              </CardContent>
+            </Card>
+            <Card className="text-center hover:shadow-lg transition-shadow">
+              <CardContent className="p-6">
+                <Zap className="h-8 w-8 text-primary mx-auto mb-2" />
+                <p className="text-2xl font-bold text-primary">{userStats.streak}</p>
+                <p className="text-sm text-muted-foreground">Day Streak</p>
+              </CardContent>
+            </Card>
+          </div>
 
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Learning Modules */}
@@ -194,8 +254,11 @@ const SecurityGameHub = () => {
                         variant={module.completed ? "secondary" : "default"}
                         size="sm"
                         disabled={module.locked}
+                        onClick={() => setActiveQuiz(module.id)}
+                        className="gap-2"
                       >
-                        {module.completed ? "Review" : module.progress > 0 ? "Continue" : "Start"}
+                        <Play className="h-4 w-4" />
+                        {module.completed ? "Retake Quiz" : module.progress > 0 ? "Continue Quiz" : "Start Quiz"}
                       </Button>
                     </div>
                   </CardContent>
@@ -248,16 +311,33 @@ const SecurityGameHub = () => {
                   <Badge variant="outline" className="text-warning border-warning">
                     +50 Bonus Points
                   </Badge>
-                  <Button variant="outline" size="sm">
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    onClick={handleStartChallenge}
+                  >
                     Start Challenge
                   </Button>
                 </div>
               </CardContent>
             </Card>
           </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <QuizModal 
+        open={!!activeQuiz}
+        onClose={() => setActiveQuiz(null)}
+        moduleId={activeQuiz || ''}
+        onComplete={(score, points) => {
+          if (activeQuiz) {
+            handleQuizComplete(activeQuiz, score, points);
+          }
+          setActiveQuiz(null);
+        }}
+      />
+    </>
   );
 };
 

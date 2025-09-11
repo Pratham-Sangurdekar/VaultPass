@@ -16,12 +16,11 @@ const Navigation = () => {
   ];
 
   const handleSignIn = () => {
-    setIsSignedIn(!isSignedIn);
+    window.location.href = "/auth";
   };
 
   const handleGetStarted = () => {
-    // Navigate to dashboard or show onboarding
-    window.location.href = "/";
+    window.location.href = "/auth";
   };
 
   return (

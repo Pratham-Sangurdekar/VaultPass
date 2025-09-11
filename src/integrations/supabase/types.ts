@@ -14,7 +14,54 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      passwords: {
+        Row: {
+          category: string
+          created_at: string
+          encrypted_password: string
+          id: string
+          is_favorite: boolean | null
+          last_used_at: string | null
+          notes: string | null
+          strength_score: number | null
+          title: string
+          updated_at: string
+          url: string | null
+          user_id: string
+          username: string | null
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          encrypted_password: string
+          id?: string
+          is_favorite?: boolean | null
+          last_used_at?: string | null
+          notes?: string | null
+          strength_score?: number | null
+          title: string
+          updated_at?: string
+          url?: string | null
+          user_id: string
+          username?: string | null
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          encrypted_password?: string
+          id?: string
+          is_favorite?: boolean | null
+          last_used_at?: string | null
+          notes?: string | null
+          strength_score?: number | null
+          title?: string
+          updated_at?: string
+          url?: string | null
+          user_id?: string
+          username?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -23,7 +70,14 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      password_category:
+        | "academic"
+        | "social"
+        | "financial"
+        | "general"
+        | "work"
+        | "shopping"
+        | "entertainment"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +204,16 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      password_category: [
+        "academic",
+        "social",
+        "financial",
+        "general",
+        "work",
+        "shopping",
+        "entertainment",
+      ],
+    },
   },
 } as const

@@ -1,4 +1,5 @@
 import SecurityFeatures from "@/components/SecurityFeatures";
+import SecurityGameHub from "@/components/SecurityGameHub";
 import { Shield, AlertTriangle, CheckCircle } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -52,6 +53,9 @@ const Security = () => {
 
         {/* Security Features */}
         <SecurityFeatures />
+
+        {/* Gamified Learning Hub */}
+        <SecurityGameHub />
 
         {/* Educational CTA Section */}
         <section className="py-20 bg-primary text-primary-foreground">

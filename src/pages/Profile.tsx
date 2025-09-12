@@ -5,12 +5,14 @@ import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { useState } from "react";
 import { useAuth } from "@/context/AuthContext";
+import { useTheme } from "@/context/ThemeContext";
 import { supabase } from "@/integrations/supabase/client";
 import { useNavigate } from "react-router-dom";
 import { toast } from "@/components/ui/use-toast";
 
 const Profile = () => {
   const { session } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
   
   // Settings state
@@ -20,7 +22,6 @@ const Profile = () => {
   const [securityAlerts, setSecurityAlerts] = useState(true);
   const [breachMonitoring, setBreachMonitoring] = useState(true);
   const [learningReminders, setLearningReminders] = useState(false);
-  const [darkMode, setDarkMode] = useState(false);
   const [autoSync, setAutoSync] = useState(true);
 
   const handleLogout = async () => {
@@ -228,8 +229,8 @@ const Profile = () => {
                         <p className="text-sm text-muted-foreground">Use dark theme</p>
                       </div>
                       <Switch 
-                        checked={darkMode}
-                        onCheckedChange={setDarkMode}
+                        checked={theme === "dark"}
+                        onCheckedChange={toggleTheme}
                       />
                     </div>
                     <div className="flex items-center justify-between">

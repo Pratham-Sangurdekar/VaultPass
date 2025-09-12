@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { AuthProvider } from "./context/AuthContext";
+import { ThemeProvider } from "./context/ThemeContext";
 
 import Index from "./pages/Index";
 import Auth from "./pages/Auth";   // ✅ Use this instead of Login/Signup
@@ -47,8 +48,9 @@ const App = () => {
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        <AuthProvider value={{ session, setSession }}>
-          <BrowserRouter>
+        <ThemeProvider>
+          <AuthProvider value={{ session, setSession }}>
+            <BrowserRouter>
             <div className="min-h-screen bg-background">
               {session && <Navigation />}
 <Routes>
@@ -84,8 +86,9 @@ const App = () => {
   <Route path="*" element={<NotFound />} />
 </Routes>
             </div>
-          </BrowserRouter>
-        </AuthProvider>
+            </BrowserRouter>
+          </AuthProvider>
+        </ThemeProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );

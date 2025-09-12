@@ -1,10 +1,67 @@
-import { User, Settings, Shield, Bell } from "lucide-react";
+import { User, Settings, Shield, Bell, LogOut } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
+import { useState } from "react";
+import { useAuth } from "@/context/AuthContext";
+import { supabase } from "@/integrations/supabase/client";
+import { useNavigate } from "react-router-dom";
+import { toast } from "@/components/ui/use-toast";
 
 const Profile = () => {
+  const { session } = useAuth();
+  const navigate = useNavigate();
+  
+  // Settings state
+  const [twoFactorAuth, setTwoFactorAuth] = useState(false);
+  const [biometricLogin, setBiometricLogin] = useState(false);
+  const [autoLockVault, setAutoLockVault] = useState(true);
+  const [securityAlerts, setSecurityAlerts] = useState(true);
+  const [breachMonitoring, setBreachMonitoring] = useState(true);
+  const [learningReminders, setLearningReminders] = useState(false);
+  const [darkMode, setDarkMode] = useState(false);
+  const [autoSync, setAutoSync] = useState(true);
+
+  const handleLogout = async () => {
+    try {
+      const { error } = await supabase.auth.signOut();
+      if (error) {
+        toast({
+          title: "Error",
+          description: "Failed to log out. Please try again.",
+          variant: "destructive",
+        });
+      } else {
+        toast({
+          title: "Logged out",
+          description: "You have been successfully logged out.",
+        });
+        navigate("/auth");
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "An unexpected error occurred.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleEditProfile = () => {
+    toast({
+      title: "Edit Profile",
+      description: "Profile editing feature coming soon!",
+    });
+  };
+
+  const handleChangePassword = () => {
+    toast({
+      title: "Change Password",
+      description: "Password change feature coming soon!",
+    });
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <main className="pt-8">
@@ -33,8 +90,8 @@ const Profile = () => {
                     <div className="w-24 h-24 bg-gradient-primary rounded-full flex items-center justify-center mx-auto mb-4">
                       <User className="h-12 w-12 text-white" />
                     </div>
-                    <CardTitle>Student User</CardTitle>
-                    <CardDescription>student@university.edu</CardDescription>
+                    <CardTitle>{session?.user?.email?.split('@')[0] || "User"}</CardTitle>
+                    <CardDescription>{session?.user?.email || "user@example.com"}</CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <div className="flex justify-between items-center">
@@ -43,9 +100,19 @@ const Profile = () => {
                     </div>
                     <div className="flex justify-between items-center">
                       <span className="text-sm font-medium">Member Since</span>
-                      <span className="text-sm text-muted-foreground">Jan 2024</span>
+                      <span className="text-sm text-muted-foreground">
+                        {session?.user?.created_at ? new Date(session.user.created_at).toLocaleDateString() : "Jan 2024"}
+                      </span>
                     </div>
-                    <Button className="w-full">Edit Profile</Button>
+                    <Button className="w-full" onClick={handleEditProfile}>Edit Profile</Button>
+                    <Button 
+                      variant="destructive" 
+                      className="w-full" 
+                      onClick={handleLogout}
+                    >
+                      <LogOut className="h-4 w-4 mr-2" />
+                      Logout
+                    </Button>
                   </CardContent>
                 </Card>
               </div>
@@ -69,23 +136,32 @@ const Profile = () => {
                         <p className="font-medium">Two-Factor Authentication</p>
                         <p className="text-sm text-muted-foreground">Add an extra layer of security</p>
                       </div>
-                      <Switch />
+                      <Switch 
+                        checked={twoFactorAuth}
+                        onCheckedChange={setTwoFactorAuth}
+                      />
                     </div>
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="font-medium">Biometric Login</p>
                         <p className="text-sm text-muted-foreground">Use fingerprint or face unlock</p>
                       </div>
-                      <Switch />
+                      <Switch 
+                        checked={biometricLogin}
+                        onCheckedChange={setBiometricLogin}
+                      />
                     </div>
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="font-medium">Auto-lock Vault</p>
                         <p className="text-sm text-muted-foreground">Lock after 15 minutes of inactivity</p>
                       </div>
-                      <Switch defaultChecked />
+                      <Switch 
+                        checked={autoLockVault}
+                        onCheckedChange={setAutoLockVault}
+                      />
                     </div>
-                    <Button variant="outline">Change Master Password</Button>
+                    <Button variant="outline" onClick={handleChangePassword}>Change Master Password</Button>
                   </CardContent>
                 </Card>
 
@@ -106,21 +182,30 @@ const Profile = () => {
                         <p className="font-medium">Security Alerts</p>
                         <p className="text-sm text-muted-foreground">Get notified about security issues</p>
                       </div>
-                      <Switch defaultChecked />
+                      <Switch 
+                        checked={securityAlerts}
+                        onCheckedChange={setSecurityAlerts}
+                      />
                     </div>
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="font-medium">Breach Monitoring</p>
                         <p className="text-sm text-muted-foreground">Alerts when passwords appear in breaches</p>
                       </div>
-                      <Switch defaultChecked />
+                      <Switch 
+                        checked={breachMonitoring}
+                        onCheckedChange={setBreachMonitoring}
+                      />
                     </div>
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="font-medium">Learning Reminders</p>
                         <p className="text-sm text-muted-foreground">Weekly security tips and lessons</p>
                       </div>
-                      <Switch />
+                      <Switch 
+                        checked={learningReminders}
+                        onCheckedChange={setLearningReminders}
+                      />
                     </div>
                   </CardContent>
                 </Card>
@@ -142,21 +227,20 @@ const Profile = () => {
                         <p className="font-medium">Dark Mode</p>
                         <p className="text-sm text-muted-foreground">Use dark theme</p>
                       </div>
-                      <Switch />
+                      <Switch 
+                        checked={darkMode}
+                        onCheckedChange={setDarkMode}
+                      />
                     </div>
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="font-medium">Auto-sync</p>
                         <p className="text-sm text-muted-foreground">Sync across all devices</p>
                       </div>
-                      <Switch defaultChecked />
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <p className="font-medium">Analytics</p>
-                        <p className="text-sm text-muted-foreground">Help improve SecureVault</p>
-                      </div>
-                      <Switch />
+                      <Switch 
+                        checked={autoSync}
+                        onCheckedChange={setAutoSync}
+                      />
                     </div>
                   </CardContent>
                 </Card>

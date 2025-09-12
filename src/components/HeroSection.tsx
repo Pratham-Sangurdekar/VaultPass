@@ -9,10 +9,7 @@ const HeroSection = () => {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Content */}
           <div className="space-y-8">
-            <div className="inline-flex items-center space-x-2 bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">
-              <Shield className="h-4 w-4" />
-              <span>Zero-Knowledge Security</span>
-            </div>
+
             
             <h1 className="text-4xl lg:text-6xl font-bold leading-tight">
               Secure Password Manager for{" "}
@@ -28,12 +25,12 @@ const HeroSection = () => {
 
             <div className="flex flex-col sm:flex-row gap-4">
               <Button size="lg" className="bg-gradient-primary hover:opacity-90 shadow-glow">
-                Start Securing Now
+                Start securing Passwords
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
               <Button variant="outline" size="lg">
                 <GraduationCap className="mr-2 h-5 w-5" />
-                Learn Security
+                Learn about Password Awareness
               </Button>
             </div>
 

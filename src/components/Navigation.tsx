@@ -31,7 +31,7 @@ const Navigation = () => {
           <Link to="/" className="flex items-center space-x-2">
             <Shield className="h-8 w-8 text-primary" />
             <span className="text-xl font-bold bg-gradient-security bg-clip-text text-transparent">
-              SecureVault
+              VaultPass
             </span>
           </Link>
 

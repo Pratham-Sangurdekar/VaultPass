@@ -38,7 +38,7 @@ const Profile = () => {
           title: "Logged out",
           description: "You have been successfully logged out.",
         });
-        navigate("/auth");
+        navigate("/landing-page");
       }
     } catch (error) {
       toast({

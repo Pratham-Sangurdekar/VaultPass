@@ -1,6 +1,7 @@
 import { Shield, Lock, GraduationCap, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroImage from "@/assets/hero-security.jpg";
+import { Link } from "react-router-dom";
 
 const HeroSection = () => {
   return (
@@ -13,36 +14,41 @@ const HeroSection = () => {
             
             <h1 className="text-4xl lg:text-6xl font-bold leading-tight">
               Secure Password Manager for{" "}
-              <span className="bg-gradient-security bg-clip-text text-transparent">
+              <span className="bg-gradient-security bg-clip-text text-foreground">
                 Students
               </span>
             </h1>
             
-            <p className="text-xl text-muted-foreground leading-relaxed">
-              Keep your academic accounts safe while learning cybersecurity best practices. 
-              Built specifically for students with educational tools and group collaboration features.
+          <p className="text-xl text-muted-foreground leading-relaxed">
+              Your Passwords’ safehouse, your brain’s powerhouse
+             
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" className="bg-gradient-primary hover:opacity-90 shadow-glow">
-                Start securing Passwords
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
+              <Link to="/vault">
+                <Button size="lg" className="bg-gradient-primary hover:opacity-90 shadow-glow">
+                  Start securing Passwords
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </Link>
+            <Link to="/security">
               <Button variant="outline" size="lg">
                 <GraduationCap className="mr-2 h-5 w-5" />
                 Learn about Password Awareness
               </Button>
+            </Link>
+            
             </div>
 
             {/* Trust Indicators */}
             <div className="flex items-center space-x-6 pt-4">
               <div className="flex items-center space-x-2">
                 <Lock className="h-5 w-5 text-success" />
-                <span className="text-sm text-muted-foreground">AES-256 Encrypted</span>
+                <span className="text-l text-muted-foreground">AES-256 Encrypted</span>
               </div>
               <div className="flex items-center space-x-2">
                 <Shield className="h-5 w-5 text-success" />
-                <span className="text-sm text-muted-foreground">Zero-Knowledge</span>
+                <span className="text-l text-muted-foreground">Zero-Knowledge</span>
               </div>
             </div>
           </div>

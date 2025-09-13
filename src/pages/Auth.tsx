@@ -177,7 +177,7 @@ const Auth = () => {
               <div className="mx-auto mb-4 p-3 bg-gradient-primary rounded-full w-fit">
                 <Shield className="h-8 w-8 text-white" />
               </div>
-              <CardTitle className="text-2xl font-bold">SecureVault</CardTitle>
+              <CardTitle className="text-2xl font-bold">VaultPass</CardTitle>
               <CardDescription>
                 Your secure password manager for students
               </CardDescription>

@@ -30,17 +30,7 @@ const PasswordVault = () => {
   const { passwords, loading, stats, fetchPasswords, getPasswordsByCategory, searchPasswords, exportPasswords } = usePasswords();
   const { toast } = useToast();
 
-  const categories = [
-    { id: "academic", label: "Academic", icon: GraduationCap, color: "bg-gradient-primary" },
-    { id: "social", label: "Social Media", icon: Users, color: "bg-gradient-security" },
-    { id: "financial", label: "Banking", icon: CreditCard, color: "bg-gradient-success" },
-    { id: "work", label: "Work", icon: Briefcase, color: "bg-gradient-primary" },
-    { id: "shopping", label: "Shopping", icon: ShoppingBag, color: "bg-gradient-security" },
-    { id: "entertainment", label: "Entertainment", icon: Film, color: "bg-gradient-success" },
-    { id: "general", label: "General", icon: Globe, color: "bg-gradient-primary" },
-    { id: "favorites", label: "Favorites", icon: Star, color: "bg-gradient-primary" }
-  ];
-
+  
   const getCategoryCount = (categoryId: string): number => {
     if (categoryId === 'favorites') return stats.favorites;
     if (categoryId === 'all') return stats.total;
@@ -152,18 +142,7 @@ const PasswordVault = () => {
                     <TabsTrigger value="all" className="flex items-center gap-1">
                       All ({stats.total})
                     </TabsTrigger>
-                    {categories.slice(0, -1).map(category => {
-                      const Icon = category.icon;
-                      const count = getCategoryCount(category.id);
-                      return (
-                        <TabsTrigger key={category.id} value={category.id} className="flex items-center gap-1">
-                          <Icon className="h-4 w-4" />
-                          <span className="hidden sm:inline">{category.label}</span>
-                          <span className="sm:hidden">{category.id}</span>
-                          ({count})
-                        </TabsTrigger>
-                      );
-                    })}
+                    
                     <TabsTrigger value="favorites" className="flex items-center gap-1">
                       <Star className="h-4 w-4" />
                       <span className="hidden sm:inline">Favorites</span>

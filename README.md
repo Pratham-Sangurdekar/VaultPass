@@ -1,73 +1,93 @@
-# Welcome to your Lovable project
+# VaultPass
 
-## Project info
+Student-first password manager and security learning hub. Store, generate, and audit credentials securely while learning best practices through interactive quizzes and mini-games.
 
-**URL**: https://lovable.dev/projects/b73b713e-ea3a-4a8a-95d4-e2a263a936a2
+Maintained by: Pratham Sangurdekar
 
-## How can I edit this code?
+## Features
 
-There are several ways of editing your application.
+- Zero-knowledge password vault (client-side encryption)
+- AES-256 encryption utilities and strong password generator
+- Educational modules: quizzes, security game hub, security features overview
+- Supabase authentication and storage integration
+- Responsive UI built with shadcn/ui and Tailwind CSS
+- Smooth animations with Framer Motion
 
-**Use Lovable**
+## Tech Stack
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/b73b713e-ea3a-4a8a-95d4-e2a263a936a2) and start prompting.
+- React + TypeScript + Vite
+- Tailwind CSS + shadcn/ui (Radix UI primitives)
+- Framer Motion, TanStack Query
+- Supabase (Auth, DB)
 
-Changes made via Lovable will be committed automatically to this repo.
+## Getting Started
 
-**Use your preferred IDE**
+### Prerequisites
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+- Node.js 18+ and npm
+- A Supabase project (URL and anon key)
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### Environment Variables
 
-Follow these steps:
+Create a `.env` file in the project root:
+
+```
+VITE_SUPABASE_URL=your_supabase_url
+VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
+
+### Installation
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Vite will start the dev server and print a local URL.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Project Scripts
 
-**Use GitHub Codespaces**
+- `npm run dev` – Start the development server
+- `npm run build` – Production build
+- `npm run preview` – Preview the production build locally
+- `npm run lint` – Run ESLint
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Project Structure (high level)
 
-## What technologies are used for this project?
+```
+src/
+	components/         # UI components (shadcn/ui, app-specific)
+	context/            # Auth and theme providers
+	hooks/              # Reusable hooks
+	integrations/       # Supabase client and types
+	lib/                # Utilities (password utils, helpers)
+	pages/              # Route pages (Landing, Vault, Security, etc.)
+	main.tsx            # App entry
+```
 
-This project is built with:
+Key pages:
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+- `pages/LandingPage.tsx` – Marketing and CTA
+- `pages/Vault.tsx` – Password vault
+- `pages/Generator.tsx` – Password generator
+- `pages/Security.tsx` – Security learning modules
+- `pages/Dashboard.tsx`, `pages/Profile.tsx` – App areas
 
-## How can I deploy this project?
+## Deployment
 
-Simply open [Lovable](https://lovable.dev/projects/b73b713e-ea3a-4a8a-95d4-e2a263a936a2) and click on Share -> Publish.
+Any static hosting that supports Vite builds works (e.g., GitHub Pages, Netlify, Vercel). Build and deploy the `dist/` folder.
 
-## Can I connect a custom domain to my Lovable project?
+```sh
+npm run build
+# deploy ./dist to your hosting provider
+```
 
-Yes, you can!
+## Acknowledgements
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+- UI components from shadcn/ui (Radix UI)
+- Icons by lucide-react
+- Charts via recharts
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+## License
+
+MIT © Pratham Sangurdekar
